@@ -23,6 +23,6 @@ jobs:
           key: seen-${{ github.run_id }}
           restore-keys: seen-
       - run: pip install requests aiohttp websockets
-      - run: ANSWERS="1" timeout 280 python logger.py
+      - run: ANSWERS="2" timeout 280 python logger.py
         env:
           WEBHOOK: ${{ secrets.WEBHOOK }}
