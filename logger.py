@@ -1,4 +1,4 @@
-import subprocess, sys, re, time, datetime, json, os, urllib.request
+import subprocess, sys, re, time, datetime, json, os, urllib.request, collections
 
 WEBHOOK = os.environ.get("WEBHOOK", "")
 LOG, LINKS, SEEN = "hits.log", "links.txt", "seen.txt"
@@ -33,17 +33,19 @@ def handle(line):
         open(SEEN, "a").write(code + "\n")
         open(LINKS, "a", encoding="utf-8").write(f"[{stamp()}] {link}\n")
         send(f"🎁 **Nitro:** {link}")
-        print("-> send:", link, flush=True)
 
 send("bot started")
 
 while True:
+    buf = collections.deque(maxlen=15)
     p = subprocess.Popen([sys.executable, "-u", "decoded.py"],
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         text=True, encoding="utf-8", errors="replace")
     for line in p.stdout:
         line = line.rstrip("\n")
+        buf.append(line)
         print(line, flush=True)
         handle(line)
-    send("script crashed, restarting in 10s")
+    p.wait()
+    send("script crashed:\n```\n" + "\n".join(buf) + "\n```")
     time.sleep(10)
