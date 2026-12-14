@@ -33,9 +33,9 @@ def handle(line):
         open(SEEN, "a").write(code + "\n")
         open(LINKS, "a", encoding="utf-8").write(f"[{stamp()}] {link}\n")
         send(f"🎁 **Nitro:** {link}")
-        print("→ صيفطنا:", link, flush=True)
+        print("-> send:", link, flush=True)
 
-send("✅ بدا الخدمة")
+send("bot started")
 
 while True:
     p = subprocess.Popen([sys.executable, "-u", "decoded.py"],
@@ -45,5 +45,5 @@ while True:
         line = line.rstrip("\n")
         print(line, flush=True)
         handle(line)
-    send("⚠️ السكريبت طاح، كنعاود بعد 10 ثواني")
+    send("script crashed, restarting in 10s")
     time.sleep(10)
