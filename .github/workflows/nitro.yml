@@ -21,5 +21,6 @@ jobs:
       - run: timeout 280 python usernames.py
         env:
           WEBHOOK: ${{ secrets.WEBHOOK }}
+          MINLEN: "3"
           MINLEN: "4"
           MAXLEN: "5"
