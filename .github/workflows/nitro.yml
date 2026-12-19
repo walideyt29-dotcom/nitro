@@ -22,4 +22,4 @@ jobs:
         env:
           WEBHOOK: ${{ secrets.WEBHOOK }}
           MINLEN: "4"
-          MAXLEN: "5"
+          MAXLEN: "4"
