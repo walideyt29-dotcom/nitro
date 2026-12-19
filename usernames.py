@@ -1,11 +1,13 @@
-import requests, random, string, os, time, datetime
+import requests, random, string, os, re, time, datetime
 
 WEBHOOK = os.environ.get("WEBHOOK", "")
 MINLEN = int(os.environ.get("MINLEN", "4"))
-MAXLEN = int(os.environ.get("MAXLEN", "6"))
+MAXLEN = int(os.environ.get("MAXLEN", "5"))
 URL = "https://discord.com/api/v9/unique-username/username-attempt-unauthed"
 H = {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
-ALPHA = string.ascii_lowercase + string.digits
+ALNUM = string.ascii_lowercase + string.digits
+PUNCT = "._"
+POOL = ALNUM + PUNCT
 
 def log(s):
     with open("names.log", "a", encoding="utf-8") as f:
@@ -21,7 +23,18 @@ def send(s):
         print("wh", e, flush=True)
 
 def gen():
-    return "".join(random.choice(ALPHA) for _ in range(random.randint(MINLEN, MAXLEN)))
+    n = random.randint(MINLEN, MAXLEN)
+    while True:
+        s = []
+        for i in range(n):
+            pool = ALNUM if i in (0, n - 1) else POOL
+            s.append(random.choice(pool))
+        u = "".join(s)
+        if u[0] in PUNCT or u[-1] in PUNCT:
+            continue
+        if re.search(r"[._]{2}", u):
+            continue
+        return u
 
 send("username bot started")
 
