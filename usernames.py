@@ -2,7 +2,8 @@ import requests, random, string, os, re, time, datetime
 
 WEBHOOK = os.environ.get("WEBHOOK", "")
 MINLEN = int(os.environ.get("MINLEN", "4"))
-MAXLEN = int(os.environ.get("MAXLEN", "5"))
+MAXLEN = int(os.environ.get("MAXLEN", "4"))
+
 URL = "https://discord.com/api/v9/unique-username/username-attempt-unauthed"
 H = {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
 ALNUM = string.ascii_lowercase + string.digits
